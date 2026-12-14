@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация нового пользователя</title>
+    <!-- Подключение Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100 m-0">
+
+<div class="container" style="max-width: 450px;">
+    <div class="card shadow-sm p-4 bg-white rounded-5">
+        <h2 class="card-title text-center mb-4 text-dark fw-semibold">Регистрация</h2>
+
+        <!-- Вывод ошибок, которые вы передадите из views.py (контекст `errors`) -->
+        {% if errors %}
+            <div class="alert alert-danger p-2 mb-3 small" role="alert">   
+                    <p class="mb-0">{{ errors }}</p>
+            </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+            <!-- Обязательный токен защиты Django -->
+            {% csrf_token %}
+
+            <!-- Поле: Имя пользователя -->
+            <div class="mb-3">
+                <label for="username" class="form-label text-secondary small fw-medium mb-1">Имя пользователя</label>
+                <input type="text" name="username" id="username" class="form-control" required placeholder="Введите ваш никнейм" value="{{ values.username|default:'' }}">
+            </div>
+
+            <!-- Поле: Email -->
+            <div class="mb-3">
+                <label for="email" class="form-label text-secondary small fw-medium mb-1">Электронная почта</label>
+                <input type="email" name="email" id="email" class="form-control" required placeholder="example@mail.com" value="{{ values.email|default:'' }}">
+            </div>
+
+            <!-- Поле: Пароль -->
+            <div class="mb-3">
+                <label for="password" class="form-label text-secondary small fw-medium mb-1">Пароль</label>
+                <input type="password" name="password" id="password" class="form-control" required placeholder="Минимум 8 символов">
+            </div>
+
+            <!-- Поле: Подтверждение пароля -->
+            <div class="mb-3">
+                <label for="password_confirm" class="form-label text-secondary small fw-medium mb-1">Подтвердите пароль</label>
+                <input type="password" name="password_confirm" id="password_confirm" class="form-control" required placeholder="Повторите пароль">
+            </div>
+            <div class="mb-3">
+                <label for="avatar" class="form-label text-secondary small fw-medium mb-1">Аватар</label>
+                <input type="file" name="avatar" id="avatar" class="form-control" accept="image/*">   
+            </div>
+            <!-- Кнопка отправки -->
+            <button type="submit" class="btn btn-primary w-100 py-2 mt-2 shadow-sm">
+                Зарегистрироваться
+            </button>
+        </form>
+
+        <div class="text-center mt-4 small text-secondary">
+            Уже есть аккаунт? <a href="{% url 'signin' %}" class="link-primary text-decoration-none fw-medium">Войти</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

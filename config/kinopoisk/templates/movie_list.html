@@ -1,0 +1,54 @@
+{% extends 'main.html' %}
+
+{% block title %}Все фильмы — Кинопоиск{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold mb-0">Каталог фильмов</h1>
+        <span class="badge bg-secondary fs-6">Всего: {{ movies.count }}</span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for movie in movies %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    {% if movie.poster %}
+                        <img src="{{ movie.poster.url }}" class="card-img-top" alt="{{ movie.title }}" style="height: 340px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 340px;">
+                            <span>Нет постера</span>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">{{ movie.title }}</h5>
+                        
+                        <p class="card-text text-muted small mb-2">
+                            {% if movie.release_date %}{{ movie.release_date.year }} г. • {% endif %}
+                            {{ movie.duration }} мин.
+                        </p>
+
+                        <!-- Список жанров фильма -->
+                        <div class="mb-2">
+                            {% for genre in movie.genres.all %}
+                                <span class="badge bg-light text-dark border me-1 mb-1">{{ genre.name }}</span>
+                            {% endfor %}
+                        </div>
+
+                        {% if movie.rating %}
+                            <span class="badge bg-success mb-3 align-self-start">Рейтинг: {{ movie.rating }}</span>
+                        {% endif %}
+                        
+                        <a href="{% url 'movie_detail' movie.id %}" class="btn btn-primary mt-auto">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info mb-0">
+                    Фильмы пока не добавлены.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

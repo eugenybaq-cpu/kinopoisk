@@ -1,0 +1,130 @@
+{% extends 'main.html' %}
+
+{% block title %}{{ movie.title }} — Кинопоиск{% endblock %}
+
+{% block content %}
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'movie_list' %}" class="text-decoration-none">Все фильмы</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ movie.title }}</li>
+        </ol>
+    </nav>
+
+    <!-- Основная карточка фильма -->
+    <div class="card shadow-sm border mb-5">
+        <div class="row g-0">
+            <!-- Левая колонка: Постер -->
+            <div class="col-md-4">
+                {% if movie.poster %}
+                    <img src="{{ movie.poster.url }}" class="img-fluid rounded-start w-100 h-100" alt="{{ movie.title }}" style="object-fit: cover; max-height: 550px;">
+                {% else %}
+                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded-start h-100" style="min-height: 450px;">
+                        <span>Нет постера</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Правая колонка: Описание и характеристики -->
+            <div class="col-md-8">
+                <div class="card-body p-4 d-flex flex-column h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h1 class="display-6 fw-bold mb-0">{{ movie.title }}</h1>
+                        {% if movie.rating %}
+                            <span class="badge bg-success fs-5 ms-3">{{ movie.rating }}</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Жанры -->
+                    <div class="mb-4">
+                        {% for genre in movie.genres.all %}
+                            <a href="{% url 'genre_detail' genre.id %}" class="badge bg-primary text-decoration-none me-1">
+                                {{ genre.name }}
+                            </a>
+                        {% empty %}
+                            <span class="text-muted small">Жанры не указаны</span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Таблица характеристик -->
+                    <ul class="list-group list-group-flush mb-4">
+                        {% if movie.release_date %}
+                            <li class="list-group-item px-0">
+                                <strong>Дата выхода:</strong> {{ movie.release_date|date:"d E Y" }} г.
+                            </li>
+                        {% endif %}
+                        <li class="list-group-item px-0">
+                            <strong>Длительность:</strong> {{ movie.duration }} мин.
+                        </li>
+                        <li class="list-group-item px-0">
+                            <strong>Бюджет:</strong> ${{ movie.budget }}
+                        </li>
+                        <li class="list-group-item px-0">
+                            <strong>Режиссеры:</strong>
+                            {% for director in movie.directors.all %}
+                                <a href="{% url 'person_detail' director.id %}" class="text-decoration-none">{{ director.name }}</a>{% if not forloop.last %}, {% endif %}
+                            {% empty %}
+                                <span class="text-muted">Не указаны</span>
+                            {% endfor %}
+                        </li>
+                        <li class="list-group-item px-0">
+                            <strong>В главных ролях:</strong>
+                            {% for actor in movie.actors.all %}
+                                <a href="{% url 'person_detail' actor.id %}" class="text-decoration-none">{{ actor.name }}</a>{% if not forloop.last %}, {% endif %}
+                            {% empty %}
+                                <span class="text-muted">Не указаны</span>
+                            {% endfor %}
+                        </li>
+                    </ul>
+
+                    <!-- Сюжет / Описание -->
+                    <div class="mt-auto">
+                        <h5 class="fw-bold">О фильме</h5>
+                        {% if movie.description %}
+                            <p class="card-text text-muted mb-0">{{ movie.description }}</p>
+                        {% else %}
+                            <p class="card-text text-muted mb-0">Описание отсутствует.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок отзывов (используется related_name='reviews' из модели MovieReview) -->
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-bold mb-0">Отзывы зрителей</h3>
+            <span class="badge bg-secondary fs-6">Всего: {{ movie.reviews.count }}</span>
+        </div>
+
+        {% for review in movie.reviews.all %}
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <strong class="me-2">
+                                {% if review.author %}
+                                    {{ review.author.username }}
+                                {% else %}
+                                    Удаленный пользователь
+                                {% endif %}
+                            </strong>
+                            <small class="text-muted">{{ review.created_at|date:"d.m.Y H:i" }}</small>
+                        </div>
+                        <span class="badge bg-light text-dark border">
+                            👍 {{ review.likes }}
+                        </span>
+                    </div>
+                    {% if review.text %}
+                        <p class="card-text mb-0">{{ review.text }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="alert alert-info">
+                На этот фильм пока нет отзывов.
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
