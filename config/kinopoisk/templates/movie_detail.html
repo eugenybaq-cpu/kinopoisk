@@ -62,7 +62,7 @@
                         <li class="list-group-item px-0">
                             <strong>Режиссеры:</strong>
                             {% for director in movie.directors.all %}
-                                <a href="{% url 'person_detail' director.id %}" class="text-decoration-none">{{ director.name }}</a>{% if not forloop.last %}, {% endif %}
+                                <a href="{% url 'director_detail' director.id %}" class="text-decoration-none">{{ director.name }}</a>{% if not forloop.last %}, {% endif %}
                             {% empty %}
                                 <span class="text-muted">Не указаны</span>
                             {% endfor %}
@@ -70,7 +70,7 @@
                         <li class="list-group-item px-0">
                             <strong>В главных ролях:</strong>
                             {% for actor in movie.actors.all %}
-                                <a href="{% url 'person_detail' actor.id %}" class="text-decoration-none">{{ actor.name }}</a>{% if not forloop.last %}, {% endif %}
+                                <a href="{% url 'actor_detail' actor.id %}" class="text-decoration-none">{{ actor.name }}</a>{% if not forloop.last %}, {% endif %}
                             {% empty %}
                                 <span class="text-muted">Не указаны</span>
                             {% endfor %}

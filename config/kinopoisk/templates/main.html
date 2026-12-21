@@ -32,7 +32,11 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.url_name == 'person_list' %}active{% endif %}" 
-                           href="{% url 'person_list' %}">Персоны</a>
+                           href="{% url 'actor_list' %}">Актёры</a>
+                    </li>
+                                        <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'person_list' %}active{% endif %}" 
+                           href="{% url 'director_list' %}">Директоры</a>
                     </li>
                 </ul>
 
@@ -42,10 +46,10 @@
                         <span class="navbar-text text-light me-3">
                             Привет, <strong>{{ user.username }}</strong>
                         </span>
-                        <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">Выйти</a>
+                        <a href="{% url 'signout' %}" class="btn btn-outline-light btn-sm">Выйти</a>
                     {% else %}
-                        <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm me-2">Войти</a>
-                        <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Регистрация</a>
+                        <a href="{% url 'signin' %}" class="btn btn-outline-light btn-sm me-2">Войти</a>
+                        <a href="{% url 'signup' %}" class="btn btn-primary btn-sm">Регистрация</a>
                     {% endif %}
                 </div>
             </div>
